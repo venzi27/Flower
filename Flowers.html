@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<title>Flowers for Yayam Mwaps</title>
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff9acb,#ff5e9c,#ff3f81);
+    background-size:400% 400%;
+    animation:bgMove 10s infinite alternate ease-in-out;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Background gradient animation */
+@keyframes bgMove {
+    0% { background-position: left; }
+    100% { background-position: right; }
+}
+
+/* Floating background hearts */
+.heart-bg {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background:red;
+    transform:rotate(45deg);
+    animation:floatHearts 6s linear infinite;
+    opacity:.6;
+}
+.heart-bg::before,
+.heart-bg::after {
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+}
+.heart-bg::before{ top:-10px; left:0; }
+.heart-bg::after{ left:-10px; top:0; }
+
+@keyframes floatHearts {
+    0%{ transform:translateY(100vh) rotate(45deg); opacity:0; }
+    20%{ opacity:.7; }
+    100%{ transform:translateY(-10vh) rotate(45deg); opacity:0; }
+}
+
+
+
+/* ===== BOUQUET ===== */
+.bouquet {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:floatBouquet 5s ease-in-out infinite;
+    transition:.4s ease;
+    z-index: 1;
+}
+.bouquet:hover { transform: scale(1.05); }
+@keyframes floatBouquet {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* FLOWERS */
+.flower-row { display:flex; gap:15px; }
+.flower { position:relative; width:70px; height:70px; transform:scale(0); animation:bloom 1s forwards; }
+@keyframes bloom{ to{ transform:scale(1); } }
+
+.petal { position:absolute; width:28px; height:45px; background:#b3001b; border-radius:50% 50% 40% 40%; top:12px; left:21px; transform-origin:center bottom; }
+.petal:nth-child(1){ transform:rotate(0deg); }
+.petal:nth-child(2){ transform:rotate(60deg); }
+.petal:nth-child(3){ transform:rotate(120deg); }
+.petal:nth-child(4){ transform:rotate(180deg); }
+.petal:nth-child(5){ transform:rotate(240deg); }
+.petal:nth-child(6){ transform:rotate(300deg); }
+
+.center { position:absolute; width:22px; height:22px; background:#ffd700; border-radius:50%; top:24px; left:24px; }
+
+.wrapper { width:240px; height:160px; background:#111; clip-path:polygon(0 0,100% 0,85% 100%,15% 100%); margin-top:-30px; box-shadow:0 10px 20px rgba(0,0,0,0.4); }
+.gold { width:200px; height:60px; background:#c9a227; clip-path:polygon(10% 0,90% 0,70% 100%,30% 100%); margin-top:-40px; }
+.stem { width:70px; height:120px; background:#111; }
+.ribbon { width:120px; height:40px; background:red; border-radius:20px; margin-top:-20px; position:relative; box-shadow:0 5px 10px rgba(0,0,0,0.3); }
+.ribbon::before,
+.ribbon::after { content:""; position:absolute; width:50px; height:40px; background:red; border-radius:50%; top:-15px; }
+.ribbon::before{ left:-30px; }
+.ribbon::after{ right:-30px; }
+
+/* Valentine text */
+.valentine-text { margin-top:40px; font-family: 'Pacifico', cursive; font-size:42px; color:#fff; letter-spacing:3px; position:relative; cursor:pointer; transition:0.4s ease;
+    text-shadow:0 1px 0 #ff4d88,0 2px 0 #ff4d88,0 3px 0 #ff3377,0 4px 0 #ff1a66,0 5px 15px rgba(0,0,0,0.4);}
+.valentine-text::after { content:attr(data-text); position:absolute; left:0; top:0; color:#ffccdd; z-index:-1; filter:blur(12px); opacity:0.7; }
+.valentine-text:hover { transform:translateY(-8px) scale(1.08); text-shadow:0 1px 0 #ff4d88,0 3px 0 #ff4d88,0 5px 0 #ff3377,0 8px 20px rgba(0,0,0,0.5),0 0 20px #ff99cc;}
+h1 { margin-top:30px; color:white; letter-spacing:2px; animation:fadeIn 2s forwards; opacity:0; animation-delay:1s; }
+@keyframes fadeIn { to{opacity:1;} }
+
+/* Responsive */
+@media(max-width:600px){
+    .side-heart { width:80px; height:80px; left:-120px; right:-120px; }
+    .bouquet { transform: scale(0.8); }
+    .valentine-text { font-size:28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background floating hearts -->
+<div class="heart-bg" style="left:10%; animation-delay:0s;"></div>
+<div class="heart-bg" style="left:25%; animation-delay:2s;"></div>
+<div class="heart-bg" style="left:50%; animation-delay:4s;"></div>
+<div class="heart-bg" style="left:75%; animation-delay:1s;"></div>
+
+<div class="card">
+
+    <!-- Left and right image hearts -->
+    <div class="side-heart left"></div>
+    <div class="side-heart right"></div>
+
+    <!-- Bouquet -->
+    <div class="bouquet">
+        <div class="flower-row">
+            <div class="flower"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+            <div class="flower" style="animation-delay:.2s;"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+            <div class="flower" style="animation-delay:.4s;"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        </div>
+        <div class="flower-row" style="margin-top:-20px;">
+            <div class="flower" style="animation-delay:.6s;"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+            <div class="flower" style="animation-delay:.8s;"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        </div>
+        <div class="wrapper"></div>
+        <div class="gold"></div>
+        <div class="stem"></div>
+        <div class="ribbon"></div>
+    </div>
+
+    <h1 class="valentine-text" data-text="Happy Valentine's Day">Happy Valentine's Day ❤️</h1>
+</div>
+</body>
+</html>
